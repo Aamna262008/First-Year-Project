@@ -4,7 +4,7 @@ from datetime import date
 
 class Ticket:
     
-    def __init__ (self, ticket_id, title, description, priority, created_by, status="Open", created_date="None"):
+    def __init__ (self, ticket_id, title, description, priority, created_by, status="Open", created_date=None):
         """assigns parameter to value"""
         self.ticket_id = ticket_id
         self.title = title
@@ -12,7 +12,7 @@ class Ticket:
         self.priority = priority
         self.created_by = created_by
         self.status = status
-        self.created_date=None    
+        self.created_date=created_date
         if(created_date is None):
             self.created_date = date.today().strftime("%d-%m-%Y")
     
