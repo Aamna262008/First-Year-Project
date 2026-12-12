@@ -17,5 +17,18 @@ class Ticket:
             self.created_date = date.today().strftime("%d-%m-%Y")
     
     def __str__(self):
+        
         return f"Ticket ID: {self.ticket_id}\nTitle: {self.title}\nDescription: {self.description}\nPriority: {self.priority}\nStatus: {self.status}\nCreated by: {self.created_by}\nCreated Date: {self.created_date}"
-    
+    def to_dict(self):
+        return {
+        "ticket_id": self.ticket_id,
+        "title": self.title,
+        "description": self.description,
+        "priority": self.priority,
+        "status": self.status,
+        "created_by": self.created_by,
+        "created_date": self.created_date
+    }
+    @classmethod
+    def from_dict(cls, data):
+        return cls(**data)

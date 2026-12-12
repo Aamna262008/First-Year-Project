@@ -1,7 +1,8 @@
 from ticket import Ticket
+from storage import load_tickets,save_tickets
 class TicketManager:
     def __init__(self):
-        self.tickets=[]
+        self.tickets = load_tickets()
     def _next_id(self):
         highest=0
         for ticket in self.tickets:
@@ -14,5 +15,7 @@ class TicketManager:
         return ticket
     def get_all_tickets(self):
         return self.tickets
+    def save(self):
+        return save_tickets(self.tickets)
         
             
