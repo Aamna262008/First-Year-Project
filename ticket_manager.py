@@ -23,6 +23,22 @@ class TicketManager:
             if(ticket.ticket_id ==ticket_id):
                 return ticket
         return None     
-                 
-        
-            
+    def update_ticket(self, ticket_id, title=None, description=None, priority=None):
+        ticket = self.find_by_id(ticket_id)
+        if ticket is None:
+            return False
+        ticket.update(title, description, priority)
+        return True
+
+    def close_ticket(self, ticket_id):
+        ticket = self.find_by_id(ticket_id)
+        if ticket is None:
+            return False
+        ticket.close()
+        return True
+    def delete_ticket(self, ticket_id):
+        ticket = self.find_by_id(ticket_id)
+        if ticket is None:
+            return False
+        self.tickets.remove(ticket)
+        return True

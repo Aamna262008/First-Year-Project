@@ -59,7 +59,79 @@ def main():
                 print(f"No ticket with ID {id_to_search}")
             else:
                 print(found_ticket)
-
+        elif choice =="4":
+            continue
+            
+        elif choice =="5":
+            id_to_edit=input("Enter Id to update: ")
+            while not validators.is_valid_int(id_to_edit):
+                print("Invalid Id (Please enter integer)")
+                id_to_edit=input("Enter Id to update: ")
+            ticket_to_update=manager.find_by_id(int(id_to_edit))
+            if ticket_to_update is None:
+                print(f"No ticket with ID {id_to_edit}")
+            else:
+                print(ticket_to_update)
+                title_update=None
+                description_update=None
+                priority_update=None
+                while(True):
+                    print("Editable Features")
+                    print("1.Title\n2.Description\n3.Priority")
+                    print("4.Stop")
+                    to_update=input("Enter Choice(1-4): ")
+                    if to_update=="1":
+                        title_update=input("Enter title: ")
+                        while not validators.is_not_blank(title_update):
+                            print("Title cannot be blank\nTry Again")
+                            title_update=input("Enter title: ")
+                    elif to_update=="2":
+                        description_update=input("Enter description: ")
+                        while not validators.is_not_blank(description_update):
+                            print("Description cannot be blank\nTry Again")
+                            description_update=input("Enter description: ")
+                    elif to_update=="3":
+                        priority_text = input("Priority\n1.Low\n2.Medium\n3.High\n4.Critical\nEnter Choice(1-4): ")
+                        while not (validators.is_valid_int(priority_text) and 1 <= int(priority_text) <= 4):
+                            print("Not a valid priority, enter a number from 1 to 4")
+                            priority_text = input("Priority\n1.Low\n2.Medium\n3.High\n4.Critical\nEnter Choice(1-4): ")
+                        priority_update=validators.VALID_PRIORITIES[int(priority_text) - 1]
+                    elif to_update=="4":
+                        break
+                    else:
+                        print("Invalid Choice\nTry again")
+                if manager.update_ticket(int(id_to_edit),title_update,description_update,priority_update):
+                    print("Ticket updated!")
+                else:
+                    print("Could not update ticket")
+        elif choice =="6":
+            id_to_close=input("Enter Id to Close: ")
+            while(not validators.is_valid_int(id_to_close)):
+                print("Please enter a number")
+                id_to_close=input("Enter Id to Close: ")
+            check=manager.close_ticket(int(id_to_close))
+            if check : 
+                print("Ticket closed successfully")
+            else:
+                print("Id not Found")
+        elif choice =="7":
+            id_to_remove=input("Enter Id to delete: ")
+            while(not validators.is_valid_int(id_to_remove)):
+                print("Please enter a number")
+                id_to_remove=input("Enter Id to delete: ")
+            ticket_to_remove=manager.find_by_id(int(id_to_remove))
+            if ticket_to_remove is None:
+                print(f"No ticket with ID {id_to_remove}")
+            else:
+                print(ticket_to_remove)
+                confirm=input("Are you sure you want to delete\n1.Yes\n2.No\nEnter(1-2): ")
+                if confirm=="1":
+                    if manager.delete_ticket(int(id_to_remove)):
+                        print("Ticket deleted")
+                    else:
+                        print("Could not delete ticket")
+                else:
+                    print("Deletion cancelled")
         elif(choice=="9"):
             if manager.save():
                 print("Tickets saved")

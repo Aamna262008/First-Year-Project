@@ -29,6 +29,15 @@ class Ticket:
         "created_by": self.created_by,
         "created_date": self.created_date
     }
+    def update(self, title=None, description=None, priority=None):
+        if title is not None:
+            self.title=title
+        if description is not None:
+            self.description=description
+        if priority is not None:
+            self.priority=priority
+    def close(self):
+        self.status = "Closed"
     @classmethod
     def from_dict(cls, data):
         return cls(**data)
