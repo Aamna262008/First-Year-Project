@@ -49,6 +49,16 @@ def main():
                 print("No tickets yet")
             for ticket in tickets:
                 print(ticket)
+        elif choice == "3":
+            id_to_search=input("Enter Id to search: ")
+            while not validators.is_valid_int(id_to_search):
+                print("Invalid Id (Please enter integer)")
+                id_to_search=input("Enter Id to search: ")
+            found_ticket = manager.find_by_id(int(id_to_search))
+            if found_ticket is None:
+                print(f"No ticket with ID {id_to_search}")
+            else:
+                print(found_ticket)
 
         elif(choice=="9"):
             if manager.save():

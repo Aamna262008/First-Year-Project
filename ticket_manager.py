@@ -17,5 +17,12 @@ class TicketManager:
         return self.tickets
     def save(self):
         return save_tickets(self.tickets)
+    def find_by_id(self, ticket_id):
+            
+        for ticket in self.tickets:
+            if(ticket.ticket_id ==ticket_id):
+                return ticket
+        return None     
+                 
         
             
