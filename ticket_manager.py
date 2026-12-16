@@ -72,7 +72,7 @@ class TicketManager:
         if total == 0:
             most_common = None
         else:
-            most_common = max(priority_counts, key=priority_counts.get)
+            most_common = max(priority_counts, key=lambda p: priority_counts[p])
         return {
             "total": total,
             "by_status": {"Open": open_, "In Progress": in_progress, "Closed": closed},
