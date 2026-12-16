@@ -42,3 +42,40 @@ class TicketManager:
             return False
         self.tickets.remove(ticket)
         return True
+    def search_tickets(self, keyword):
+        keyword=keyword.lower()
+        results=[]
+        for ticket in self.tickets :
+            if (keyword in ticket.title.lower() 
+                or keyword in ticket.priority.lower() 
+                or keyword in ticket.status.lower() 
+                or keyword in ticket.created_by.lower()):
+                results.append(ticket)
+        return results
+    def get_statistics(self):
+        total=len(self.tickets)
+        open_=0
+        in_progress=0
+        closed=0
+        high_critical=0
+        priority_counts = {"Low": 0, "Medium": 0, "High": 0, "Critical": 0}
+        for ticket in self.tickets:
+            if ticket.status=="Open":
+                open_+=1
+            elif ticket.status=="In Progress":
+                in_progress+=1
+            elif ticket.status=="Closed":
+                closed+=1
+            if ticket.priority == "High" or ticket.priority == "Critical":
+                high_critical += 1
+            priority_counts[ticket.priority] += 1
+        if total == 0:
+            most_common = None
+        else:
+            most_common = max(priority_counts, key=priority_counts.get)
+        return {
+            "total": total,
+            "by_status": {"Open": open_, "In Progress": in_progress, "Closed": closed},
+            "high_critical": high_critical,
+            "most_common_priority": most_common
+        }

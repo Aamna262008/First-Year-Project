@@ -60,8 +60,17 @@ def main():
             else:
                 print(found_ticket)
         elif choice =="4":
-            continue
-            
+            keyword=input("Enter keyword: ")
+            while (not validators.is_not_blank(keyword)):
+                print("Key word cannot be blank")
+                keyword=input("Enter keyword: ")
+            results = manager.search_tickets(keyword)
+            if len(results)==0:
+                print("No tickets found")
+            else:
+                for ticket in results:
+                    print("-"*50)
+                    print(ticket)
         elif choice =="5":
             id_to_edit=input("Enter Id to update: ")
             while not validators.is_valid_int(id_to_edit):
@@ -132,6 +141,17 @@ def main():
                         print("Could not delete ticket")
                 else:
                     print("Deletion cancelled")
+        elif choice=="8":
+            stats=manager.get_statistics()
+            print("----- Statistics -----")
+            print(f"Total tickets: {stats['total']}")
+            for status, count in stats["by_status"].items():
+                print(f"  {status}: {count}")
+            print(f"High/Critical tickets: {stats['high_critical']}")
+            if stats['most_common_priority'] is None:
+                print("Most common property: N/A")
+            else:
+                print(f"Most common property: {stats['most_common_priority']}")
         elif(choice=="9"):
             if manager.save():
                 print("Tickets saved")
