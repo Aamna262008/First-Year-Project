@@ -1,5 +1,6 @@
 import json
 from ticket import Ticket
+import logging
 FILE_PATH = "data/tickets.json"
 def load_tickets():
     try:
@@ -11,10 +12,12 @@ def load_tickets():
                  tickets.append(ticket)
             return tickets
     except FileNotFoundError:
+        logging.info("File not found,Starting fresh")       
         tickets=[]
         return tickets
     except json.JSONDecodeError:
         tickets=[]
+        logging.error("Unable to read tickets in json")
         return tickets
 def save_tickets(tickets):
     try:
@@ -29,4 +32,5 @@ def save_tickets(tickets):
         return True
 
     except OSError:
-        return False  
+        logging.error("Unable to save tickets")
+        return False 
