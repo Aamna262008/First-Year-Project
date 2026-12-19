@@ -20,7 +20,7 @@ def show_menu():
     print("10.Exit")
 
 
-def ask_not_blank(prompt, error):
+def ask_not_blank(prompt: str, error: str)->str:
     """Keep asking until the user types something that is not blank."""
     text = input(prompt)
     while not validators.is_not_blank(text):
@@ -29,7 +29,7 @@ def ask_not_blank(prompt, error):
     return text
 
 
-def ask_int(prompt):
+def ask_int(prompt: str)->int:
     """Keep asking until the user types a whole number, then return it as int."""
     text = input(prompt)
     while not validators.is_valid_int(text):
@@ -38,7 +38,7 @@ def ask_int(prompt):
     return int(text)
 
 
-def ask_priority():
+def ask_priority()->str:
     """Show the priority list and return the chosen priority name."""
     text = input(PRIORITY_PROMPT)
     while not (validators.is_valid_int(text) and 1 <= int(text) <= 4):
@@ -46,8 +46,7 @@ def ask_priority():
         text = input(PRIORITY_PROMPT)
     return validators.VALID_PRIORITIES[int(text) - 1]
 
-
-def handle_create(manager):
+def handle_create(manager: TicketManager)->None:
     """Option 1: ask for the ticket details and create it."""
     title = ask_not_blank("Enter Title : ", "Title cannot be blank")
     description = ask_not_blank("Enter Description : ", "Description cannot be blank")
@@ -58,7 +57,7 @@ def handle_create(manager):
     print("Ticket created!")
 
 
-def handle_view_all(manager):
+def handle_view_all(manager: TicketManager)->None:
     """Option 2: print every ticket."""
     tickets = manager.get_all_tickets()
     if len(tickets) == 0:
@@ -67,7 +66,7 @@ def handle_view_all(manager):
         print(ticket)
 
 
-def handle_view_by_id(manager):
+def handle_view_by_id(manager: TicketManager)->None:
     """Option 3: print one ticket by its ID."""
     ticket_id = ask_int("Enter Id to search: ")
     found_ticket = manager.find_by_id(ticket_id)
@@ -77,7 +76,7 @@ def handle_view_by_id(manager):
         print(found_ticket)
 
 
-def handle_search(manager):
+def handle_search(manager: TicketManager)->None:
     """Option 4: print tickets matching a keyword."""
     keyword = ask_not_blank("Enter keyword: ", "Key word cannot be blank")
     results = manager.search_tickets(keyword)
@@ -89,7 +88,7 @@ def handle_search(manager):
             print(ticket)
 
 
-def handle_update(manager):
+def handle_update(manager: TicketManager)->None:
     """Option 5: let the user change title, description or priority."""
     ticket_id = ask_int("Enter Id to update: ")
     ticket_to_update = manager.find_by_id(ticket_id)
@@ -122,7 +121,7 @@ def handle_update(manager):
         print("Could not update ticket")
 
 
-def handle_close(manager):
+def handle_close(manager: TicketManager)->None:
     """Option 6: mark a ticket as Closed."""
     ticket_id = ask_int("Enter Id to Close: ")
     if manager.close_ticket(ticket_id):
@@ -131,7 +130,7 @@ def handle_close(manager):
         print("Id not Found")
 
 
-def handle_delete(manager):
+def handle_delete(manager: TicketManager)->None:
     """Option 7: delete a ticket after confirmation."""
     ticket_id = ask_int("Enter Id to delete: ")
     ticket_to_remove = manager.find_by_id(ticket_id)
