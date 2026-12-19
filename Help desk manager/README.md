@@ -37,26 +37,27 @@ rejected with a message instead of crashing the program.
 ## Project folder structure
 
 ```
-helpdesk_project/
-├── main.py             # menu, user input and printing
-├── ticket.py           # Ticket class (data model)
-├── ticket_manager.py   # TicketManager class: create, find, update, close, delete, search, statistics
-├── storage.py          # load and save tickets as JSON
-├── validators.py       # input checks that return True or False
-├── logger_config.py    # sets up logging to logs/helpdesk.log
-├── data/
-│   └── tickets.json    # saved tickets
-├── logs/
-│   └── helpdesk.log    # created automatically, not committed
-├── requirements.txt    # empty, no third-party packages needed
-└── .gitignore
+First-Year-Prooject/
+├── .gitignore
+└── Help desk manager/
+    ├── main.py             # menu, user input and printing
+    ├── ticket.py           # Ticket class (data model)
+    ├── ticket_manager.py   # TicketManager class: create, find, update, close, delete, search, statistics
+    ├── storage.py          # load and save tickets as JSON
+    ├── validators.py       # input checks that return True or False
+    ├── logger_config.py    # sets up logging to logs/helpdesk.log
+    ├── data/
+    │   └── tickets.json    # saved tickets
+    ├── logs/
+    │   └── helpdesk.log    # created automatically, not committed
+    └── requirements.txt    # empty, no third-party packages needed
 ```
 
 ## Setup
 
 ```powershell
 git clone https://github.com/Aamna262008/First-Year-Prooject.git
-cd First-Year-Prooject
+cd "First-Year-Prooject/Help desk manager"
 python -m venv .venv
 .venv\Scripts\activate
 ```
@@ -68,9 +69,15 @@ program only uses Python's standard library.
 
 ## How to run
 
+From inside the `Help desk manager` folder:
+
 ```powershell
 python main.py
 ```
+
+The data and log files are always created next to the scripts, so the program also works
+if you run it from another folder, for example `python "Help desk manager/main.py"` from
+the repository root.
 
 The `data` folder with `tickets.json` is included. If the file is missing or empty the
 program starts with no tickets and creates the file on exit.

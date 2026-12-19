@@ -1,9 +1,12 @@
 """Loading and saving tickets as JSON in data/tickets.json."""
 import json
 import logging
+import os
 from ticket import Ticket
 
-FILE_PATH = "data/tickets.json"
+# Path to the JSON file, next to this script, so it works from any folder
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FILE_PATH = os.path.join(BASE_DIR, "data", "tickets.json")
 
 
 def load_tickets() -> list[Ticket]:
@@ -30,6 +33,7 @@ def save_tickets(tickets: list[Ticket]) -> bool:
         data = []
         for ticket in tickets:
             data.append(ticket.to_dict())
+        os.makedirs(os.path.dirname(FILE_PATH), exist_ok=True)
         with open(FILE_PATH, "w", encoding="utf-8") as file:
             json.dump(data, file, indent=4)
         return True
